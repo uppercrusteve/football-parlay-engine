@@ -1,5 +1,7 @@
 # football-parlay-engine
 
+[![CI](https://github.com/uppercrusteve/football-parlay-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/uppercrusteve/football-parlay-engine/actions/workflows/ci.yml)
+
 **免费数据 + 自研模型 + 自动组串的足球串关推荐引擎，内置赔率 ⇄ 中奖概率换算器。纯 TypeScript 核心，零平台依赖，可直接在 React Native / Expo / Node / 浏览器复用；Flutter、原生 App 通过附带的零依赖 HTTP 服务调用。**
 
 > 一句话结论：免费公开数据训练出的模型，其概率**校准良好、接近市场水平**，但**无法稳定战胜博彩公司抽水**。本引擎的定位是"高命中率的组串 + 理性注码 + 透明解释"，而不是"稳赚"。回测数据见下文，请如实呈现给你的用户。
@@ -46,7 +48,7 @@ src/
     aggregate.ts        FootballDataService：多源聚合、名称归一、降级、一键推荐
 scripts/backtest.ts     样本外前推回测
 examples/               demo.ts（零 key 端到端）/ odds-cli.ts（换算器命令行）/ node-server.ts（HTTP 服务）/ react-native.tsx（RN Hook）
-tests/                  17 个单元测试（node --test，零依赖）
+tests/                  17 个单元测试（node:test 测试运行器，由 tsx 加载 TypeScript；运行时零依赖）
 docs/resources.md       免费预测网站与数据源汇总（含本机验证状态）
 ```
 
@@ -54,12 +56,14 @@ docs/resources.md       免费预测网站与数据源汇总（含本机验证�
 
 ```bash
 cd football-parlay-engine
-npm install                 # 仅 devDependencies（typescript / @types/node）
-npm test                    # 17 个单元测试
+npm install                 # 仅 devDependencies（typescript / @types/node / tsx）
+npm test                    # 17 个单元测试（tsx --test；Node 20/22/24 均可）
 npm run demo -- 2026-12-06  # 零 key 端到端：下载历史 → 拟合 → 赛程 → 推荐
 npm run backtest            # 用 data/ 下的两个赛季做样本外回测
 npm run typecheck
 ```
+
+CI 在 Ubuntu 上用 Node 20、22、24 三个版本执行 `npm ci`、`npm test`、`npm run typecheck`、`npm run build`。测试通过 `tsx` 加载 TypeScript，因此 Node 20 也能运行；Node ≥ 22.6 仍可直接用 `node --test "tests/**/*.test.ts"` 运行测试。
 
 零 key 示例（Node）：
 
@@ -222,7 +226,7 @@ npm install ./football-parlay-engine-0.2.0.tgz   # 在其他项目中安装
 ```
 
 - 包内含 `dist/`（ESM JS + `.d.ts`，Node ≥ 22.6 / RN / 打包器直接可用）和 `src/`（TS 源码，可通过 `football-parlay-engine/src` 引用）。
-- 运行时**零依赖**；`typescript` 仅为开发期依赖。
+- 运行时**零依赖**；`typescript`、`@types/node`、`tsx` 仅为开发期依赖。
 - 不想装包也可以直接复制 `src/core/` 到任何 TS 项目（它不依赖 Node API）。
 
 ## 11. 许可

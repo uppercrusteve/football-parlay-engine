@@ -1,0 +1,35 @@
+{
+  "name": "football-parlay-engine",
+  "version": "0.2.0",
+  "description": "Platform-agnostic AI football parlay (accumulator) recommendation engine + odds/probability converter. Pure TypeScript core (React Native / Expo / Node / web), pluggable free data providers.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.6" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./src": "./src/index.ts"
+  },
+  "files": ["dist", "src", "README.md", "docs"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "backtest": "node scripts/backtest.ts",
+    "demo": "node examples/demo.ts",
+    "odds": "node examples/odds-cli.ts",
+    "serve": "node examples/node-server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["football", "soccer", "odds", "probability", "parlay", "accumulator", "dixon-coles", "poisson", "elo", "kelly", "sports-betting", "react-native", "typescript"],
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
